@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Tribunal do Amor</title>
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #0a1a2a, #05080f);
+    font-family: Arial, sans-serif;
+    color: #f0e6d2;
+    text-align: center;
+}
+
+.start-screen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    cursor: pointer;
+}
+
+.start-box {
+    border: 2px solid #c89b3c;
+    padding: 30px;
+    border-radius: 14px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.imagem-box {
+    position: relative;
+    display: inline-block;
+}
+
+.imagem-box img {
+    max-width: 95%;
+    border-radius: 12px;
+}
+
+.area-botoes {
+    position: absolute;
+    right: 90px;
+    bottom: 260px;
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    padding: 12px 28px;
+    border: 2px solid #c89b3c;
+    background: #123;
+    color: #f0e6d2;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.autorizar { background: green; }
+.negar { background: darkred; }
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay.mostrar {
+    display: flex;
+}
+
+.overlay img {
+    max-width: 90%;
+    animation: vitoria 0.6s ease forwards;
+}
+
+@keyframes vitoria {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Tela inicial -->
+<div class="start-screen" id="start">
+    <div class="start-box">
+        <h2>⚖️ Tribunal do Amor ⚖️</h2>
+        <p>Toque para iniciar</p>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Liberação do Luis</h1>
+
+    <div class="imagem-box">
+        <img src="https://imgur.com/fdL1Bze.png">
+
+        <div class="area-botoes">
+            <button class="negar" id="negar">Negar</button>
+            <button class="autorizar" id="autorizar">Autorizar</button>
+        </div>
+    </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="fechar()">
+    <img src="https://imgur.com/QJUpNGD.png">
+</div>
+
+<!-- ÁUDIO 1 – FUNDO -->
+<audio id="audioFundo" loop preload="auto">
+    <source src="https://drive.google.com/uc?export=download&id=1pgaBwqocj9Kwwpt2qVFTjzthRZvGkgSc" type="audio/mpeg">
+</audio>
+
+<!-- ÁUDIO 2 – VITÓRIA -->
+<audio id="audioVitoria" preload="auto">
+    <source src="https://drive.google.com/uc?export=download&id=1L61l7qtxfgAAuzGJUpu9t5EaFZbcyWJB" type="audio/mpeg">
+</audio>
+
+<script>
+const start = document.getElementById("start");
+const audioFundo = document.getElementById("audioFundo");
+const audioVitoria = document.getElementById("audioVitoria");
+const negar = document.getElementById("negar");
+const autorizar = document.getElementById("autorizar");
+const overlay = document.getElementById("overlay");
+
+// Primeiro clique (obrigatório para celular)
+start.onclick = () => {
+    audioFundo.play().catch(()=>{});
+    start.style.display = "none";
+};
+
+// Botão negar foge
+negar.onmouseover = () => {
+    negar.style.position = "fixed";
+    negar.style.left = Math.random()*80 + "%";
+    negar.style.top = Math.random()*80 + "%";
+};
+
+// Autorizar
+autorizar.onclick = () => {
+    audioFundo.pause();
+    audioVitoria.currentTime = 0;
+    audioVitoria.play().catch(()=>{});
+    overlay.classList.add("mostrar");
+};
+
+function fechar() {
+    overlay.classList.remove("mostrar");
+}
+</script>
+
+</body>
+</html>
